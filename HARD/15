@@ -1,0 +1,54 @@
+int** threeSum(int* nums, int numsSize, int* returnSize, int** returnColumnSizes) {
+        // sort the numbers (bubble sort)
+    for (int i = 0; i < numsSize; i++) {
+        for (int j = 0; j < numsSize - 1 - i; j++) {
+            if (nums[j] > nums[j + 1]) {
+                int temp = nums[j];
+                nums[j] = nums[j + 1];
+                nums[j + 1] = temp;
+            }
+        }
+    }
+
+    int capacity = 1000;
+    int count = 0;
+    int** result = malloc(capacity * sizeof(int*));
+
+    for (int i = 0; i < numsSize - 2; i++) {
+        if (i > 0 && nums[i] == nums[i - 1]) continue;  // skip repeats
+
+        int left = i + 1;
+        int right = numsSize - 1;
+
+        while (left < right) {
+            int sum = nums[i] + nums[left] + nums[right];
+
+            if (sum < 0) {
+                left++;
+            } else if (sum > 0) {
+                right--;
+            } else {
+                if (count == capacity) {
+                    capacity = capacity * 2;
+                    result = realloc(result, capacity * sizeof(int*));
+                }
+                result[count] = malloc(3 * sizeof(int));
+                result[count][0] = nums[i];
+                result[count][1] = nums[left];
+                result[count][2] = nums[right];
+                count++;
+
+                left++;
+                right--;
+                while (left < right && nums[left] == nums[left - 1]) left++;
+            }
+        }
+    }
+
+    *returnSize = count;
+    *returnColumnSizes = malloc(count * sizeof(int));
+    for (int i = 0; i < count; i++) {
+        (*returnColumnSizes)[i] = 3;
+    }
+    return result;
+}
