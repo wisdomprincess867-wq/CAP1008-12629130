@@ -1,0 +1,23 @@
+
+char** fizzBuzz(int n, int* returnSize) {
+    *returnSize = n;
+    char** answer = malloc(n * sizeof(char*));
+
+    for (int i = 0; i < n; i++) {
+        int num = i + 1;
+        answer[i] = malloc(9);
+
+        if (num % 3 == 0 && num % 5 == 0) {
+            strcpy(answer[i], "FizzBuzz");
+        } else if (num % 3 == 0) {
+            strcpy(answer[i], "Fizz");
+        } else if (num % 5 == 0) {
+            strcpy(answer[i], "Buzz");
+        } else {
+            sprintf(answer[i], "%d", num);
+        }
+    }
+
+    return answer;
+
+}
